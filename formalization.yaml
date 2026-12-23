@@ -1,0 +1,77 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Moments of the Riemann zeta-function: Corollary A, upper bound, unconditional",
+    "description": "For every real k > 0 and every ε > 0, the 2k-th moment of the Riemann zeta-function on the critical line, the integral of |ζ(1/2+it)|^(2k) over 0 ≤ t ≤ T, is at most C T (log T)^(k²+ε) for all T ≥ 2, with C depending only on k and ε. Soundararajan's paper proves this assuming the Riemann Hypothesis. The Lean theorem has no such hypothesis: the conditional argument is applied to a Lean proof of the Riemann Hypothesis, OpenAI's proof as ported in markprizmic1-source/artin-lean, which is a separate dependency. The conditional argument is ported from Touko Ursin's repository ToukoUrsin/zeta-moments.",
+    "authors": [
+      "Joe Salamy"
+    ],
+    "license": "Apache-2.0",
+    "responsible_maintainers": [
+      "Joe Salamy"
+    ]
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11M06",
+      "11M26"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Moments of the Riemann zeta-function",
+      "type": "paper",
+      "relationship": "adapts",
+      "note": "Corollary A, upper bound. The source assumes the hypothesis; this statement does not.",
+      "author_endorsement": "not-contacted",
+      "authors": [
+        "K. Soundararajan"
+      ],
+      "location": "https://arxiv.org/abs/math/0612106"
+    }
+  ],
+  "related_formalizations": [
+    {
+      "id": "https://github.com/ToukoUrsin/zeta-moments/tree/99c80b785807fef90d80ebc20e7f540f4fe40504",
+      "relationship": "adapts",
+      "note": "Port of its conditional proof. The files under ClaimProof/ZetaMoments/ (Soundararajan's conditional argument, Apache-2.0, Copyright 2026 Touko Ursin) and ClaimProof/PrimeNumberTheoremAnd/ are taken from this commit. The latter files were in turn copied there from AlexKontorovich/PrimeNumberTheoremAnd, commit 471f10c8164d59ed782680c5cd5d884e632e43c9 (Apache-2.0), according to the upstream NOTICE. Changes: module headers and import paths were adapted; the final section of Soundararajan.lean, whose theorems rely on the upstream axiom riemannHypothesis, was removed; the files for Harper's bound, Statement.lean and Upstream.lean (the axiom) were not taken. ClaimProof.lean, which applies soundararajan_moment_bound_of_RH to the Lean proof of the Riemann Hypothesis, is new. The upstream LICENSE and NOTICE are kept as ClaimProof/LICENSE-ZetaMoments and ClaimProof/NOTICE-ZetaMoments."
+    },
+    {
+      "id": "https://github.com/markprizmic1-source/artin-lean",
+      "relationship": "builds-on",
+      "note": "OpenAI's Lean proof of the extended Riemann hypothesis, ported to Mathlib v4.36.0; it discharges the hypothesis."
+    }
+  ],
+  "status": {
+    "scope": "Corollary A, upper bound",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": []
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "autonomous",
+        "models": [
+          "opencode-go/deepseek-v4.1-flash:high"
+        ],
+        "framework": "omp agent swarm",
+        "tool_setup": "AI agents chose the theorem, wrote or ported the Lean code and compared the statement with the paper."
+      }
+    ],
+    "notes": "No human reviewed the Lean code or the statement before submission."
+  },
+  "fidelity": {
+    "divergences": "Only the upper bound of Corollary A is claimed. Its lower bound, M_k(T) >>_k T (log T)^(k²), which the paper attributes to Ramachandra, is left out, as are the paper's main Theorem on large values and Corollaries B and C. The paper does not state a range for T; the claim makes the bound explicit for every real T ≥ 2, with a constant C depending only on k and ε (as the paper's implied constant does)."
+  },
+  "review": {
+    "status": "agent-reviewed",
+    "reviewers": [
+      "an AI agent"
+    ],
+    "notes": "An AI agent compared Claim.lean with the paper; Lean's comparator accepted the proof."
+  }
+}
